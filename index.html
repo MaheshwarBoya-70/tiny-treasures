@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tiny Treasures — Baby Products</title>
+<style>
+  :root {
+    --bg: #fdf8f3;
+    --card: #ffffff;
+    --ink: #2a2433;
+    --muted: #7a6f80;
+    --accent: #e89eb5;
+    --accent-soft: #fce4ec;
+    --tag: #c5e1d8;
+    --tag-ink: #2f5d4f;
+    --shadow: 0 4px 16px rgba(80, 60, 90, 0.08);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.5;
+    min-height: 100vh;
+  }
+  header {
+    background: linear-gradient(135deg, #fce4ec 0%, #e3f2fd 100%);
+    padding: 60px 20px 80px;
+    text-align: center;
+  }
+  header h1 {
+    font-size: 42px;
+    font-weight: 500;
+    letter-spacing: -0.5px;
+    margin-bottom: 12px;
+  }
+  header p {
+    font-size: 18px;
+    color: var(--muted);
+    max-width: 540px;
+    margin: 0 auto;
+  }
+  .badge {
+    display: inline-block;
+    background: var(--card);
+    color: var(--accent);
+    padding: 6px 14px;
+    border-radius: 100px;
+    font-size: 13px;
+    font-weight: 500;
+    margin-bottom: 20px;
+    box-shadow: var(--shadow);
+  }
+  main {
+    max-width: 1200px;
+    margin: -40px auto 60px;
+    padding: 0 20px;
+  }
+  .filter-row {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-bottom: 32px;
+  }
+  .chip {
+    background: var(--card);
+    border: 1px solid #ece4ee;
+    padding: 8px 18px;
+    border-radius: 100px;
+    font-size: 14px;
+    color: var(--muted);
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+  .chip:hover, .chip.active {
+    background: var(--accent);
+    color: white;
+    border-color: var(--accent);
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 24px;
+  }
+  .card {
+    background: var(--card);
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    display: flex;
+    flex-direction: column;
+  }
+  .card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 24px rgba(80, 60, 90, 0.12);
+  }
+  .card-image {
+    height: 180px;
+    background: var(--accent-soft);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 80px;
+    position: relative;
+  }
+  .card-tag {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    background: var(--tag);
+    color: var(--tag-ink);
+    padding: 4px 10px;
+    border-radius: 100px;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.3px;
+    text-transform: uppercase;
+  }
+  .card-body {
+    padding: 18px 20px 22px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+  }
+  .card-name {
+    font-size: 16px;
+    font-weight: 500;
+    margin-bottom: 2px;
+  }
+  .card-tagline {
+    font-size: 13px;
+    font-style: italic;
+    color: var(--accent);
+    margin-bottom: 8px;
+  }
+  .card-desc {
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 14px;
+    flex: 1;
+  }
+  .card-price-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .card-price {
+    font-size: 20px;
+    font-weight: 500;
+    color: var(--ink);
+  }
+  .card-price .cents {
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .card-button {
+    background: var(--ink);
+    color: white;
+    border: none;
+    padding: 8px 14px;
+    border-radius: 100px;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .card-button:hover {
+    background: var(--accent);
+  }
+  footer {
+    text-align: center;
+    padding: 30px 20px 50px;
+    color: var(--muted);
+    font-size: 13px;
+  }
+  @media (max-width: 600px) {
+    header h1 { font-size: 32px; }
+    .grid { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 16px; }
+    .card-image { height: 140px; font-size: 60px; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <span class="badge">Free shipping on orders over $50</span>
+  <h1>Tiny Treasures</h1>
+  <p>Lovingly curated essentials for your littlest ones — from cribs to bottles to that very first stuffed bunny.</p>
+</header>
+<main>
+  <div class="filter-row" id="filters"></div>
+  <div class="grid" id="grid"></div>
+</main>
+<footer>
+  Made with care for tiny humans &middot; All prices in USD
+</footer>
+
+<script>
+  const products = [
+    { name: "Cloudwalk Stroller",  tagline: "Walks like a dream, folds like origami",     desc: "All-terrain stroller with one-hand fold",       price: 299.99, emoji: "&#128717;",    cat: "Travel",     tag: "Bestseller" },
+    { name: "Dreamy Wooden Crib",  tagline: "Where the sweetest dreams begin",            desc: "Solid pine, converts to toddler bed",            price: 449.00, emoji: "&#128719;",    cat: "Nursery",    tag: "New" },
+    { name: "Smart Baby Monitor",  tagline: "Peace of mind, in HD",                       desc: "1080p video, two-way audio, night vision",       price: 129.99, emoji: "&#128247;",    cat: "Tech",       tag: "Editor's pick" },
+    { name: "Glass Bottle Set",    tagline: "Pure sips for tiny lips",                    desc: "Set of 4 anti-colic glass bottles",              price:  24.99, emoji: "&#127868;",    cat: "Feeding",    tag: null },
+    { name: "Organic Diapers",     tagline: "Earth-loving, bottom-hugging",               desc: "Pack of 80, plant-based, hypoallergenic",        price:  39.99, emoji: "&#128123;",    cat: "Essentials", tag: "Subscribe" },
+    { name: "Cocoon Car Seat",     tagline: "Buckled in, snuggled tight",                 desc: "Convertible 0-4 yrs, side-impact protection",    price: 189.50, emoji: "&#128663;",    cat: "Travel",     tag: null },
+    { name: "Cloud Onesie 5-pack", tagline: "Soft as a sleepy sigh",                      desc: "Soft organic cotton, sizes 0-12 mo",             price:  34.99, emoji: "&#128085;",    cat: "Clothing",   tag: null },
+    { name: "Silicone Pacifiers",  tagline: "Tiny soothers, big smiles",                  desc: "Pack of 3, BPA-free, glow-in-dark handle",       price:  12.99, emoji: "&#129461;",    cat: "Feeding",    tag: null },
+    { name: "First Foods Set",     tagline: "Little bites, big firsts",                   desc: "12 organic baby food jars, mixed flavors",       price:  18.99, emoji: "&#129392;",    cat: "Feeding",    tag: null },
+    { name: "Cuddle Blanket",      tagline: "A hug you can carry",                        desc: "Muslin swaddle, hand-loomed cotton",             price:  29.99, emoji: "&#128126;",    cat: "Nursery",    tag: null },
+    { name: "Heirloom Rocker",     tagline: "Rocks them to sleep, rocks for years",       desc: "Glider chair with footrest, oak frame",          price: 459.00, emoji: "&#128719;&#65039;", cat: "Nursery", tag: null },
+    { name: "Sensory Toy Set",     tagline: "Curiosity, hand-shaped in wood",             desc: "8 wooden toys to spark curiosity",               price:  44.99, emoji: "&#129505;",    cat: "Toys",       tag: "New" },
+    { name: "Gentle Baby Lotion",  tagline: "Soft skin, softer scent",                    desc: "Fragrance-free, dermatologist tested",           price:  14.50, emoji: "&#129512;",    cat: "Essentials", tag: null },
+    { name: "Bath Time Set",       tagline: "Splash, giggle, repeat",                     desc: "Whale tub, soft towels, rinse cup",              price:  56.00, emoji: "&#128050;",    cat: "Essentials", tag: null },
+    { name: "Plush Bunny",         tagline: "Best friend, pre-loved on day one",          desc: "Hand-stitched companion for naps",               price:  22.99, emoji: "&#128048;",    cat: "Toys",       tag: "Bestseller" },
+    { name: "Lullaby Night Light", tagline: "Stars to sleep by",                          desc: "Star projector with 12 melodies",                price:  39.50, emoji: "&#127775;",    cat: "Tech",       tag: null },
+    { name: "Teether Trio",        tagline: "Three little chews, zero fuss",              desc: "Three soothing silicone teething rings",         price:   9.99, emoji: "&#127801;",    cat: "Feeding",    tag: null },
+    { name: "First Steps Shoes",   tagline: "For wobbly feet and wild adventures",        desc: "Soft-soled walking shoes, sizes 4-7",            price:  28.00, emoji: "&#128095;",    cat: "Clothing",   tag: null },
+    { name: "Storybook Bundle",    tagline: "Five tiny worlds, one bedtime",              desc: "Set of 5 board books for bedtime",               price:  32.99, emoji: "&#128218;",    cat: "Toys",       tag: "Editor's pick" },
+    { name: "Diaper Caddy",        tagline: "Everything in its place, none of the panic", desc: "Felt organizer for changing essentials",         price:  19.50, emoji: "&#129524;",    cat: "Essentials", tag: null }
+  ];
+
+  const grid = document.getElementById("grid");
+  const filters = document.getElementById("filters");
+  const categories = ["All", ...new Set(products.map(p => p.cat))];
+  let active = "All";
+
+  function render() {
+    grid.innerHTML = "";
+    const list = active === "All" ? products : products.filter(p => p.cat === active);
+    list.forEach(p => {
+      const dollars = Math.floor(p.price);
+      const cents = (p.price - dollars).toFixed(2).slice(1);
+      const card = document.createElement("article");
+      card.className = "card";
+      card.innerHTML = `
+        <div class="card-image">
+          ${p.tag ? `<span class="card-tag">${p.tag}</span>` : ""}
+          <span>${p.emoji}</span>
+        </div>
+        <div class="card-body">
+          <div class="card-name">${p.name}</div>
+          <div class="card-tagline">${p.tagline}</div>
+          <div class="card-desc">${p.desc}</div>
+          <div class="card-price-row">
+            <span class="card-price">$${dollars}<span class="cents">${cents}</span></span>
+            <button class="card-button">Add to bag</button>
+          </div>
+        </div>
+      `;
+      grid.appendChild(card);
+    });
+  }
+
+  categories.forEach(cat => {
+    const chip = document.createElement("button");
+    chip.className = "chip" + (cat === "All" ? " active" : "");
+    chip.textContent = cat;
+    chip.onclick = () => {
+      active = cat;
+      document.querySelectorAll(".chip").forEach(c => c.classList.remove("active"));
+      chip.classList.add("active");
+      render();
+    };
+    filters.appendChild(chip);
+  });
+
+  render();
+</script>
+</body>
+</html>
